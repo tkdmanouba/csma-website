@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C.S.Ma Taekwondo · Manouba</title>
+<meta name="description" content="Colombes Sportives de Manouba : club de taekwondo. Histoire du club et inscription.">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Cairo:wght@400;600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<dialog id="langPop" aria-labelledby="langTitle">
+  <img src="images/logo.png" alt="C.S.Ma" width="96">
+  <h2 id="langTitle">Choisissez la langue<br><span lang="ar" dir="rtl">اختر اللغة</span><br><span lang="en">Choose your language</span></h2>
+  <div class="choices">
+    <button type="button" data-lang="fr" autofocus>Français</button>
+    <button type="button" data-lang="ar" lang="ar">العربية</button>
+    <button type="button" data-lang="en">English</button>
+  </div>
+</dialog>
+
+<header>
+  <a class="brand" href="#top"><img src="images/logo.png" alt="" width="44"><strong>C.S.Ma</strong></a>
+  <nav>
+    <a href="#story" data-t="navStory"></a>
+    <a href="#gallery" data-t="navGallery"></a>
+    <a href="#join" class="cta" data-t="navJoin"></a>
+  </nav>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="fr">FR</button><button type="button" data-lang="ar">ع</button><button type="button" data-lang="en">EN</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div>
+      <p class="kicker" data-t="kicker"></p>
+      <h1 data-t="title"></h1>
+      <p class="lead" data-t="lead"></p>
+      <a class="btn" href="#join" data-t="heroBtn"></a>
+      <dl class="stats">
+        <div><dt data-t="statSince"></dt><dd>2012</dd></div>
+        <div><dt data-t="statMedals"></dt><dd>14</dd></div>
+      </dl>
+    </div>
+    <img src="images/black-belts.jpg" data-alt="altBelts" alt="">
+  </section>
+
+  <section id="story">
+    <h2 data-t="storyTitle"></h2>
+    <article><img src="images/coach.jpg" data-alt="altCoach" alt="" loading="lazy"><div><p class="date">2012</p><h3 data-t="p1h"></h3><p data-t="p1"></p></div></article>
+    <article><img src="images/korea-2015.jpg" data-alt="altKorea" alt="" loading="lazy"><div><p class="date">2015</p><h3 data-t="p2h"></h3><p data-t="p2"></p></div></article>
+    <article><img src="images/algeria-2025.jpg" data-alt="altAlgeria" alt="" loading="lazy"><div><p class="date">2025</p><h3 data-t="p3h"></h3><p data-t="p3"></p></div></article>
+    <article><img src="images/open-day.jpg" data-alt="altOpen" alt="" loading="lazy"><div><p class="date" data-t="p4d"></p><h3 data-t="p4h"></h3><p data-t="p4"></p></div></article>
+  </section>
+
+  <section id="gallery">
+    <h2 data-t="galleryTitle"></h2>
+    <div class="grid">
+      <img src="images/sparring.jpg" data-alt="altSpar" alt="" loading="lazy">
+      <img src="images/selfie-gold.jpg" data-alt="altSelfie" alt="" loading="lazy">
+      <img src="images/white-yellow-girl.jpg" data-alt="altPunch" alt="" loading="lazy">
+      <img src="images/side-kick.jpg" data-alt="altKick" alt="" loading="lazy">
+      <img src="images/high-kick.jpg" data-alt="altHigh" alt="" loading="lazy">
+      <img src="images/coach-2.jpg" data-alt="altCoach" alt="" loading="lazy">
+    </div>
+  </section>
+
+  <section id="join">
+    <h2 data-t="joinTitle"></h2>
+    <p data-t="joinLead"></p>
+    <form id="form">
+      <fieldset>
+        <legend data-t="required"></legend>
+        <label><span data-t="name"></span><input name="name" required maxlength="40" autocomplete="given-name"></label>
+        <label><span data-t="surname"></span><input name="surname" required maxlength="40" autocomplete="family-name"></label>
+        <label><span data-t="gender"></span><select name="gender" required><option value="" data-t="choose"></option><option value="M" data-t="male"></option><option value="F" data-t="female"></option></select></label>
+        <label><span data-t="year"></span><select name="year" required><option value="" data-t="choose"></option></select></label>
+        <label><span data-t="weight"></span><input name="weight" required inputmode="decimal" dir="ltr" maxlength="5"></label>
+        <label><span data-t="phone"></span><input name="phone" type="tel" required dir="ltr" maxlength="20" autocomplete="tel"></label>
+        <label class="wide"><span data-t="belt"></span><select name="belt" required><option value="" data-t="choose"></option></select>
+          <span id="beltPic" aria-hidden="true"></span></label>
+      </fieldset>
+      <fieldset>
+        <legend data-t="optional"></legend>
+        <label><span data-t="height"></span><input name="height" inputmode="numeric" dir="ltr" maxlength="3"></label>
+        <label><span data-t="birth"></span><input name="birth" type="date"></label>
+        <label><span data-t="country"></span><input name="country" maxlength="40" autocomplete="country-name"></label>
+        <label><span data-t="club"></span><input name="club" value="C.S.Ma" maxlength="40"></label>
+      </fieldset>
+      <input name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="check"><input type="checkbox" name="consent" required><span data-t="consent"></span></label>
+      <button class="btn" id="send" data-t="send"></button>
+      <p id="status" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer><img src="images/logo.png" alt="" width="56"><p lang="ar" dir="rtl">الحمائم الرياضية بمنوبة</p><p>C.S.Ma · Manouba</p></footer>
+<script src="config.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# participant data must never be published
+*.csv
+*.xlsx
+*.db
+dojang_data/
