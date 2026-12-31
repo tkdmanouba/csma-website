@@ -76,3 +76,6 @@ article img.action{max-height:620px;object-position:50% 65%}
 fieldset .check{margin:0}
 [hidden]{display:none!important}
 .official{font-weight:600;color:var(--deep);background:var(--pale);padding:10px 12px;border-radius:8px}
+.paths{display:flex;flex-wrap:wrap;gap:12px}
+.btn.alt{background:#fff;color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}
+form>.hint{margin-bottom:18px}

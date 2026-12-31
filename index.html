@@ -8,7 +8,7 @@
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Cairo:wght@400;600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <dialog id="langPop" aria-labelledby="langTitle">
@@ -72,47 +72,13 @@
 
   <section id="join">
     <h2 data-t="joinTitle"></h2>
-    <p data-t="joinLead"></p>
-    <form id="form" novalidate>
-      <fieldset>
-        <legend data-t="type"></legend>
-        <label class="check"><input type="radio" name="type" value="new" checked><span data-t="typeNew"></span></label>
-        <label class="check"><input type="radio" name="type" value="existing"><span data-t="typeOld"></span></label>
-        <p class="wide hint" data-t="typeHint"></p>
-      </fieldset>
-      <fieldset>
-        <legend data-t="required"></legend>
-        <p class="wide hint official" data-t="official"></p>
-        <label hidden><span data-t="nameAr"></span><input name="name_ar" required disabled maxlength="40" dir="rtl" lang="ar"></label>
-        <label hidden><span data-t="surnameAr"></span><input name="surname_ar" required disabled maxlength="40" dir="rtl" lang="ar"></label>
-        <label><span data-t="name"></span><input name="name" dir="ltr" required maxlength="40" autocomplete="given-name"></label>
-        <label><span data-t="surname"></span><input name="surname" dir="ltr" required maxlength="40" autocomplete="family-name"></label>
-        <label><span data-t="gender"></span><select name="gender" required><option value="" data-t="choose"></option><option value="M" data-t="male"></option><option value="F" data-t="female"></option></select></label>
-        <label><span data-t="year"></span><select name="year" required><option value="" data-t="choose"></option></select></label>
-        <label><span data-t="weight"></span><input name="weight" required inputmode="decimal" dir="ltr" maxlength="5"></label>
-        <label><span data-t="phone"></span><input name="phone" type="tel" required dir="ltr" maxlength="20" autocomplete="tel"></label>
-        <label class="wide"><span data-t="email"></span><input name="email" type="email" required dir="ltr" maxlength="100" autocomplete="email"></label>
-        <label class="wide"><span data-t="belt"></span><select name="belt" required><option value="" data-t="choose"></option></select>
-          <span id="beltPic" aria-hidden="true"></span></label>
-      </fieldset>
-      <fieldset>
-        <legend data-t="optional"></legend>
-        <label><span data-t="height"></span><input name="height" inputmode="numeric" dir="ltr" maxlength="3"></label>
-        <label><span data-t="birth"></span><input name="birth" type="date"></label>
-        <label><span data-t="country"></span><input name="country" maxlength="40" autocomplete="country-name"></label>
-        <label><span data-t="club"></span><input name="club" value="C.S.Ma" maxlength="40"></label>
-      </fieldset>
-      <input name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="check"><input type="checkbox" name="consent" required><span data-t="consent"></span></label>
-      <button class="btn" id="send" data-t="send"></button>
-      <p id="status" role="status"></p>
-    </form>
+    <p class="paths"><a class="btn" href="register.html" data-t="typeNew"></a> <a class="btn alt" href="returning.html" data-t="typeOld"></a></p>
   </section>
 </main>
 
 <footer><img src="images/logo.png" alt="" width="56"><p lang="ar" dir="rtl">الحمائم الرياضية بمنوبة</p><p>C.S.Ma · Manouba</p></footer>
-<script src="config.js?v=4"></script>
-<script src="i18n.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="config.js?v=5"></script>
+<script src="i18n.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

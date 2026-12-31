@@ -27,13 +27,32 @@ function doPost(e) {
     const waiting = all.filter(r => r.status === "pending" && same(r, p));
     // "Already registered" is said only to someone who knows the email on file.
     if (type === "new" && ((member && member.email === p.email) || waiting.some(r => r.email === p.email))) {
+      const list = rows(getSheet(SHEET_NAME, HEADERS)), i = list.findIndex(r => same(r, p) && r.email === p.email);
+      if (i >= 0) {                                        // done before: leave a note
+        list[i].notes = note(list[i].notes, "registered again");
+        write(getSheet(SHEET_NAME, HEADERS), i + 2, HEADERS, list[i]);
+      } else {
+        const k = all.findIndex(r => r.status === "pending" && same(r, p) && r.email === p.email);
+        all[k].check = note(all[k].check, "registered again");
+        write(requests, k + 2, COLS, all[k]);
+      }
       return reply({ok: true, duplicate: true});
+    }
+    // Returning participants: no approval and no email, when the phone or email matches the one on file.
+    const found = rows(getSheet(SHEET_NAME, HEADERS)).filter(r => same(r, p));
+    const tail = v => String(v).slice(-8);
+    if (type === "existing" && found.length === 1 &&
+        ((found[0].phone && tail(found[0].phone) === tail(p.phone)) || (found[0].email && found[0].email === p.email))) {
+      update(p);
+      write(requests, requests.getLastRow() + 1, COLS, Object.assign({id: id, received: now(), status: "auto",
+        type: type, check: "updated automatically", lang: d.lang, decided: now(), mail: "not needed"}, p));
+      return reply({ok: true});
     }
     let check = "";
     if (type === "new" && member) check = "POSSIBLE DUPLICATE of a participant";
     else if (waiting.length) check = "another request is pending for this person";
     else if (type === "existing" && !member) check = "NOT FOUND in participants";
-    else if (type === "existing" && member.email !== p.email) check = "EMAIL differs from file: verify identity";
+    else if (type === "existing") check = "phone and email differ from file: verify identity";
     const meta = {id: id, received: now(), status: "pending", type: type, check: check,
       lang: ["fr","ar","en"].indexOf(d.lang) >= 0 ? d.lang : "fr", decided: "", mail: ""};
     write(requests, requests.getLastRow() + 1, COLS, Object.assign(meta, p));
@@ -90,7 +109,7 @@ function decide(decision) {
 }
 
 function apply(r, decision) {
-  const retry = r.status === "approved" && r.mail !== "sent" && decision === "approved";
+  const retry = r.status === "approved" && r.mail === "failed" && decision === "approved";
   if (r.status !== "pending" && !retry) return "already " + r.status;
   if (!retry && decision === "approved") {
     const people = getSheet(SHEET_NAME, HEADERS), list = rows(people);
@@ -101,15 +120,13 @@ function apply(r, decision) {
       write(people, people.getLastRow() + 1, HEADERS, p);
     } else {
       if (found.length !== 1) return found.length + " matching participants. Fix the sheet, or set type to \"new\".";
-      const old = list[found[0]];
-      // keep what you typed by hand, and do not erase old values with empty ones
-      HEADERS.forEach(h => { if (h === "group" || h === "licence" || h === "registered" || !p[h]) p[h] = old[h]; });
-      write(people, found[0] + 2, HEADERS, p);
+      update(p);
     }
   }
   r.status = decision;
   r.decided = r.decided || now();
   if (decision !== "approved") return "rejected";
+  if (r.type === "existing") { r.mail = "not needed"; return "updated, no email"; }
   try { sendConfirmation(r); r.mail = "sent"; return "approved, confirmation email sent"; }
   catch (err) { console.error(err); r.mail = "failed"; return "approved, but the email failed. Approve again to resend."; }
 }
@@ -123,6 +140,25 @@ function sendConfirmation(r) {
   }[r.lang] || null;
   if (!m) throw new Error("Unknown language");
   MailApp.sendEmail(r.email, m[0], m[1], {name: "C.S.Ma Taekwondo"});
+}
+
+// Updates the one participant matching p. Names and what you typed by hand are kept.
+function update(p) {
+  const people = getSheet(SHEET_NAME, HEADERS), list = rows(people), i = list.findIndex(m => same(m, p));
+  const old = list[i], next = Object.assign({}, p);
+  HEADERS.forEach(h => {
+    if (["group", "licence", "registered", "name", "surname", "name_ar", "surname_ar"].indexOf(h) >= 0) next[h] = old[h] || p[h];
+    else if (!next[h]) next[h] = old[h];
+  });
+  if (String(old.birth).length === 10 && String(p.birth).length < 10) next.birth = old.birth;
+  const kept = String(old.notes).split("; ").filter(x => x && !(p.height && /^Height /.test(x))).join("; ");
+  next.notes = note([kept, p.height ? p.notes : ""].filter(Boolean).join("; "), "updated online");
+  write(people, i + 2, HEADERS, next);
+}
+// One automatic note of each kind, with its latest date.
+function note(text, tag) {
+  return String(text || "").split("; ").filter(x => x && x.indexOf(tag + " ") !== 0)
+    .concat(tag + " " + now().slice(0, 10)).join("; ");
 }
 
 // Same person: same names and birth year, and the same full birth date when both have one.

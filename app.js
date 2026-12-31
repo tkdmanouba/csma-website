@@ -12,10 +12,12 @@ const store = {
   set(v) { try { localStorage.setItem("csma-lang", v); } catch (e) {} }
 };
 
+if (form) {
 const year = new Date().getFullYear();
 for (let y = year - 3; y >= 1940; y--) field("year").add(new Option(y, y));
 BELTS.forEach(b => field("belt").add(new Option(b, b)));
 field("birth").max = new Date().toISOString().slice(0, 10);
+}
 
 function setLang(l) {
   lang = TEXT[l] ? l : "fr";
@@ -24,11 +26,11 @@ function setLang(l) {
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   $$("[data-t]").forEach(n => n.textContent = t[n.dataset.t] ?? TEXT.fr[n.dataset.t] ?? n.textContent);
   $$("[data-alt]").forEach(n => n.alt = t[n.dataset.alt] ?? TEXT.fr[n.dataset.alt] ?? "C.S.Ma");
-  t.belts.forEach((label, i) => field("belt").options[i + 1].textContent = label);
+  if (form) t.belts.forEach((label, i) => field("belt").options[i + 1].textContent = label);
   // Arabic visitors give their names in both scripts
-  ["name_ar", "surname_ar"].forEach(n => { field(n).disabled = field(n).parentElement.hidden = lang !== "ar"; });
+  if (form) ["name_ar", "surname_ar"].forEach(n => { field(n).disabled = field(n).parentElement.hidden = lang !== "ar"; });
   $$(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  $("#status").textContent = statusKey ? t[statusKey] : "";
+  if (form) $("#status").textContent = statusKey ? t[statusKey] : "";
 }
 
 function status(key, kind) {
@@ -44,15 +46,6 @@ pop.addEventListener("close", () => store.set(lang));   // Escape keeps French
 const saved = store.get();
 setLang(saved || "fr");
 if (!saved) pop.showModal();
-
-field("belt").addEventListener("change", () => {
-  const i = BELTS.indexOf(field("belt").value), pic = $("#beltPic");
-  pic.className = i < 0 ? "" : "on";
-  if (i < 0) return;
-  const [main, stripe] = COLORS[i];
-  pic.style.background = stripe
-    ? `linear-gradient(90deg, ${main} 78%, ${stripe} 78% 90%, ${main} 90%)` : main;
-});
 
 // Arabic keyboards type ٠١٢…: turn them into 012…
 const digits = s => s.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x6f0);
@@ -88,7 +81,16 @@ function problem(d) {
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 let id = newId();       // the same id on a retry, so the sheet never gets the same person twice
 
-form.addEventListener("submit", async e => {
+if (form) field("belt").addEventListener("change", () => {
+  const i = BELTS.indexOf(field("belt").value), pic = $("#beltPic");
+  pic.className = i < 0 ? "" : "on";
+  if (i < 0) return;
+  const [main, stripe] = COLORS[i];
+  pic.style.background = stripe
+    ? `linear-gradient(90deg, ${main} 78%, ${stripe} 78% 90%, ${main} 90%)` : main;
+});
+
+if (form) form.addEventListener("submit", async e => {
   e.preventDefault();
   const d = read(), bad = problem(d);
   if (bad) { status(bad[0], "bad"); field(bad[1]).focus(); return; }
@@ -103,7 +105,7 @@ form.addEventListener("submit", async e => {
     if (!answer.ok) throw new Error(answer.error);
     form.reset(); field("belt").dispatchEvent(new Event("change"));
     id = newId();
-    status(answer.duplicate ? "already" : "ok", "good");
+    status(answer.duplicate ? "already" : d.type === "existing" ? "okOld" : "ok", "good");
   } catch (err) {
     console.error(err);
     status("fail", "bad");
