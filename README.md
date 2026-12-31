@@ -4,9 +4,9 @@ Website (GitHub Pages) + registration form -> Google Sheet -> administrator appr
 
 ## How registration works
 - `register.html` (new): stored as `pending`; the administrator approves from the **C.S.Ma** menu; a confirmation email is sent.
-- `returning.html` (already registered): updated at once, no email, when name and birth year match one participant
-  and the phone or email matches too. Otherwise it waits in `requests`. Add your existing members to `participants`
-  (with phone) so that they are recognised.
+- `returning.html` (already registered): written straight to `participants`, with no approval or email.
+  The row is updated when name, birth year and phone or email match; otherwise a new row is added with a note.
+- Help pictures: `images/help/`. Retake them if the form changes.
 - Repeats are noted automatically in `notes`.
 
 Duplicates: same first name, surname and birth year (and birth date, if both have one). Accents, spaces and

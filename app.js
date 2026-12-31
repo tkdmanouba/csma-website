@@ -29,6 +29,8 @@ function setLang(l) {
   if (form) t.belts.forEach((label, i) => field("belt").options[i + 1].textContent = label);
   // Arabic visitors give their names in both scripts
   if (form) ["name_ar", "surname_ar"].forEach(n => { field(n).disabled = field(n).parentElement.hidden = lang !== "ar"; });
+  const help = $("#helpImg");
+  if (help) help.src = `images/help/${field("type").value}-${lang}.jpg?v=6`;
   $$(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   if (form) $("#status").textContent = statusKey ? t[statusKey] : "";
 }

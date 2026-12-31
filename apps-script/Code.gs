@@ -38,21 +38,22 @@ function doPost(e) {
       }
       return reply({ok: true, duplicate: true});
     }
-    // Returning participants: no approval and no email, when the phone or email matches the one on file.
-    const found = rows(getSheet(SHEET_NAME, HEADERS)).filter(r => same(r, p));
-    const tail = v => String(v).slice(-8);
-    if (type === "existing" && found.length === 1 &&
-        ((found[0].phone && tail(found[0].phone) === tail(p.phone)) || (found[0].email && found[0].email === p.email))) {
-      update(p);
-      write(requests, requests.getLastRow() + 1, COLS, Object.assign({id: id, received: now(), status: "auto",
-        type: type, check: "updated automatically", lang: d.lang, decided: now(), mail: "not needed"}, p));
+    // Returning participants go straight to "participants": no request, approval or email.
+    if (type === "existing") {
+      const people = getSheet(SHEET_NAME, HEADERS), list = rows(people), tail = v => String(v).slice(-8);
+      const known = list.map((r, i) => same(r, p) ? i : -1).filter(i => i >= 0);
+      const mine = known.filter(i => (list[i].phone && tail(list[i].phone) === tail(p.phone)) ||
+        (list[i].email && list[i].email === p.email));
+      if (mine.length) update(p, mine[0]);
+      else {                                  // added as its own row, so nobody's details are overwritten
+        p.notes = note(p.notes, known.length ? "check possible duplicate" : "added online");
+        write(people, people.getLastRow() + 1, HEADERS, p);
+      }
       return reply({ok: true});
     }
     let check = "";
     if (type === "new" && member) check = "POSSIBLE DUPLICATE of a participant";
     else if (waiting.length) check = "another request is pending for this person";
-    else if (type === "existing" && !member) check = "NOT FOUND in participants";
-    else if (type === "existing") check = "phone and email differ from file: verify identity";
     const meta = {id: id, received: now(), status: "pending", type: type, check: check,
       lang: ["fr","ar","en"].indexOf(d.lang) >= 0 ? d.lang : "fr", decided: "", mail: ""};
     write(requests, requests.getLastRow() + 1, COLS, Object.assign(meta, p));
@@ -120,7 +121,7 @@ function apply(r, decision) {
       write(people, people.getLastRow() + 1, HEADERS, p);
     } else {
       if (found.length !== 1) return found.length + " matching participants. Fix the sheet, or set type to \"new\".";
-      update(p);
+      update(p, found[0]);
     }
   }
   r.status = decision;
@@ -143,8 +144,8 @@ function sendConfirmation(r) {
 }
 
 // Updates the one participant matching p. Names and what you typed by hand are kept.
-function update(p) {
-  const people = getSheet(SHEET_NAME, HEADERS), list = rows(people), i = list.findIndex(m => same(m, p));
+function update(p, i) {
+  const people = getSheet(SHEET_NAME, HEADERS), list = rows(people);
   const old = list[i], next = Object.assign({}, p);
   HEADERS.forEach(h => {
     if (["group", "licence", "registered", "name", "surname", "name_ar", "surname_ar"].indexOf(h) >= 0) next[h] = old[h] || p[h];

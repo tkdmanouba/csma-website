@@ -27,6 +27,7 @@ official:"Important : écrivez le prénom et le nom en lettres latines exactemen
 eNameAr:"Écrivez le prénom et le nom en lettres arabes.",
 newInfo:"Après l'envoi, le club examine votre inscription. Vous recevrez un e-mail de confirmation après son approbation.",
 okOld:"Vos informations ont été reçues. Merci !",
+help:"Aide", close:"Fermer", help1:"Choisissez la langue.", help2:"Écrivez le prénom et le nom comme sur les papiers officiels.", help3:"Remplissez le téléphone, l'e-mail et la ceinture, avec les autres champs obligatoires.", help4:"Cochez la case d'accord, puis envoyez.", helpNew:"Attendez l'approbation du club : un e-mail de confirmation vous sera envoyé.", helpOld:"Un message confirme la réception. Vous ne recevrez pas d'e-mail.", altHelp:"Image du formulaire avec les étapes numérotées",
 belts:["Blanche","Blanche à 1 barrette jaune","Jaune","Jaune à 1 barrette verte","Verte","Verte à 1 barrette bleue","Bleue","Rouge 1","Rouge 2","Rouge 3","Noire"]
 },
 ar: {
@@ -56,6 +57,7 @@ official:"هام: اكتب الاسم واللقب بالعربية وبالفر
 eNameAr:"اكتب الاسم واللقب بالحروف العربية.",
 newInfo:"بعد الإرسال يراجع النادي تسجيلك، وستصلك رسالة تأكيد بالبريد الإلكتروني بعد الموافقة.",
 okOld:"وصلت معطياتك. شكرًا!",
+help:"مساعدة", close:"إغلاق", help1:"اختر اللغة.", help2:"اكتب الاسم واللقب بالعربية وبالفرنسية كما في الوثائق الرسمية.", help3:"عمّر الهاتف والبريد الإلكتروني والحزام وبقية الخانات الإجبارية.", help4:"ضع علامة الموافقة ثم أرسل.", helpNew:"انتظر موافقة النادي، وستصلك رسالة تأكيد بالبريد الإلكتروني.", helpOld:"تظهر رسالة تؤكد وصول معطياتك. لن تصلك رسالة إلكترونية.", altHelp:"صورة الاستمارة مع الخطوات مرقّمة",
 belts:["أبيض","أبيض بشريط أصفر","أصفر","أصفر بشريط أخضر","أخضر","أخضر بشريط أزرق","أزرق","أحمر 1","أحمر 2","أحمر 3","أسود"]
 },
 en: {
@@ -85,6 +87,7 @@ official:"Important: write the first name and surname in Latin letters exactly a
 eNameAr:"Write the first name and surname in Arabic letters.",
 newInfo:"After you send, the club reviews your registration. You will receive a confirmation email once it is approved.",
 okOld:"Your details have been received. Thank you!",
+help:"Help", close:"Close", help1:"Choose your language.", help2:"Write your first name and surname as on your official papers.", help3:"Fill in phone, email, belt and the other required fields.", help4:"Tick the consent box, then send.", helpNew:"Wait for the club's approval: you will get a confirmation email.", helpOld:"A message confirms your details arrived. You will not get an email.", altHelp:"Picture of the form with numbered steps",
 belts:["White","White with 1 yellow stripe","Yellow","Yellow with 1 green stripe","Green","Green with 1 blue stripe","Blue","Red 1","Red 2","Red 3","Black"]
 }
 };
