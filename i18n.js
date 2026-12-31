@@ -20,7 +20,7 @@ send:"Envoyer l'inscription", sending:"Envoi en cours…", ok:"Demande reçue, e
 fail:"L'inscription n'a pas été envoyée. Vérifiez la connexion et réessayez.", off:"Les inscriptions ne sont pas encore ouvertes.",
 eRequired:"Remplissez tous les champs obligatoires et cochez la case d'accord.", eName:"Écrivez le prénom et le nom en lettres latines, comme sur les papiers officiels.", eWeight:"Écrivez un poids entre 10 et 200 kg.", ePhone:"Écrivez un numéro de 8 à 15 chiffres.", eHeight:"Écrivez une taille entre 50 et 230 cm.", eBirth:"La date de naissance ne correspond pas à l'année choisie.",
 altBelts:"Cinq athlètes du club en dobok avec ceinture noire", altCoach:"Un entraîneur montre une technique de poing", altKorea:"Athlètes avec le drapeau tunisien au Hanmadang 2015", altAlgeria:"Deux athlètes et leur encadrant avec une médaille d'or en Algérie", altOpen:"Photo de groupe des enfants médaillés à la journée portes ouvertes", altSpar:"Deux jeunes athlètes en démonstration de combat", altSelfie:"L'équipe autour d'une médaille d'or", altPunch:"Une jeune athlète exécute un coup de poing", altKick:"Une jeune athlète exécute un coup de pied latéral", altHigh:"Coup de pied sauté en hauteur",
-type:"Type d'inscription", typeNew:"Nouveau : jamais entraîné au club", typeOld:"Déjà entraîné au club (moi ou mon enfant)", typeHint:"Utilisez le même prénom, nom, année de naissance et téléphone ou e-mail que lors de l'inscription.", email:"E-mail (du parent pour un mineur)", eEmail:"Écrivez une adresse e-mail valide.", already:"Cette personne est déjà enregistrée ou en attente de validation. Contactez le club en cas de doute.", altDrill:"Deux ceintures noires s'entraînent au coup de pied dans la salle", altFly:"Coup de pied sauté dans la salle d'entraînement", altTeam:"Photo de groupe des athlètes dans la salle",
+type:"Type d'inscription", typeNew:"Nouvelle inscription", typeOld:"Fiche membre", typeHint:"Utilisez le même prénom, nom, année de naissance et téléphone ou e-mail que lors de l'inscription.", email:"E-mail (du parent pour un mineur)", eEmail:"Écrivez une adresse e-mail valide.", already:"Cette personne est déjà enregistrée ou en attente de validation. Contactez le club en cas de doute.", altDrill:"Deux ceintures noires s'entraînent au coup de pied dans la salle", altFly:"Coup de pied sauté dans la salle d'entraînement", altTeam:"Photo de groupe des athlètes dans la salle",
 nameAr:"Prénom en arabe",
 surnameAr:"Nom en arabe",
 official:"Important : écrivez le prénom et le nom en lettres latines exactement comme sur les papiers officiels (carte d'identité, passeport ou extrait de naissance).",
@@ -32,6 +32,11 @@ introNew:"Cette page est réservée aux nouveaux : vous ou votre enfant ne vous 
 introOld:"Nous constituons la base de données du club. Merci de remplir cette fiche, pour vous ou pour votre enfant.",
 read:"J'ai lu",
 go:"Continuer",
+joinQ:"Vous ou votre enfant, avez-vous déjà fait du taekwondo dans notre club ?",
+btnNew:"Non, je veux m'inscrire",
+btnOld:"Oui, remplir la fiche membre",
+wrongOld:"Déjà entraîné chez nous ? Allez à la fiche membre",
+wrongNew:"Jamais entraîné chez nous ? Allez à la nouvelle inscription",
 belts:["Blanche","Blanche à 1 barrette jaune","Jaune","Jaune à 1 barrette verte","Verte","Verte à 1 barrette bleue","Bleue","Rouge 1","Rouge 2","Rouge 3","Noire"]
 },
 ar: {
@@ -54,7 +59,7 @@ send:"أرسل التسجيل", sending:"جارٍ الإرسال…", ok:"وصل
 fail:"لم يُرسل التسجيل. تأكد من الاتصال بالإنترنت وأعد المحاولة.", off:"التسجيل لم يُفتح بعد.",
 eRequired:"املأ كل الخانات الإجبارية وضع علامة الموافقة.", eName:"اكتب الاسم واللقب بالحروف اللاتينية كما في الوثائق الرسمية.", eWeight:"اكتب وزنًا بين 10 و200 كغ.", ePhone:"اكتب رقمًا من 8 إلى 15 رقمًا.", eHeight:"اكتب طولًا بين 50 و230 صم.", eBirth:"تاريخ الولادة لا يطابق السنة المختارة.",
 altBelts:"خمس رياضيات من النادي بالحزام الأسود", altCoach:"مدرب يشرح تقنية اللكم", altKorea:"رياضيون مع العلم التونسي في هانمادانغ 2015", altAlgeria:"رياضيان ومرافقهما مع ميدالية ذهبية في الجزائر", altOpen:"صورة جماعية للأطفال المتوّجين في اليوم المفتوح", altSpar:"رياضيتان في عرض قتالي", altSelfie:"الفريق حول ميدالية ذهبية", altPunch:"رياضية صغيرة تؤدي لكمة", altKick:"رياضية صغيرة تؤدي ركلة جانبية", altHigh:"ركلة قفز عالية",
-type:"نوع التسجيل", typeNew:"جديد: لم يتدرب في النادي من قبل", typeOld:"تدربت في النادي من قبل (أنا أو ابني/ابنتي)", typeHint:"استعمل نفس الاسم واللقب وسنة الولادة ورقم الهاتف أو البريد الإلكتروني المسجّل.", email:"البريد الإلكتروني (بريد الولي للقاصر)", eEmail:"اكتب عنوان بريد إلكتروني صحيحًا.", already:"هذا المشارك مسجّل أو طلبه في انتظار الموافقة. اتصل بالنادي عند الشك.", altDrill:"رياضيان بالحزام الأسود يتدربان على الركل في القاعة", altFly:"ركلة طائرة في قاعة التمارين", altTeam:"صورة جماعية للرياضيين في القاعة",
+type:"نوع التسجيل", typeNew:"تسجيل جديد", typeOld:"استمارة الأعضاء", typeHint:"استعمل نفس الاسم واللقب وسنة الولادة ورقم الهاتف أو البريد الإلكتروني المسجّل.", email:"البريد الإلكتروني (بريد الولي للقاصر)", eEmail:"اكتب عنوان بريد إلكتروني صحيحًا.", already:"هذا المشارك مسجّل أو طلبه في انتظار الموافقة. اتصل بالنادي عند الشك.", altDrill:"رياضيان بالحزام الأسود يتدربان على الركل في القاعة", altFly:"ركلة طائرة في قاعة التمارين", altTeam:"صورة جماعية للرياضيين في القاعة",
 nameAr:"الاسم بالعربية",
 surnameAr:"اللقب بالعربية",
 official:"هام: اكتب الاسم واللقب بالعربية وبالفرنسية. يجب أن تكون الكتابة بالحروف اللاتينية مطابقة تمامًا للوثائق الرسمية (بطاقة التعريف أو جواز السفر أو مضمون الولادة).",
@@ -66,6 +71,11 @@ introNew:"هذه الصفحة للجدد فقط: أنت أو ابنك/ابنتك
 introOld:"نحن بصدد إعداد قاعدة بيانات النادي، لذا نرجو منكم تعمير هذه الاستمارة لكم أو لأبنائكم.",
 read:"قرأتُ",
 go:"متابعة",
+joinQ:"هل تدربت أنت أو ابنك/ابنتك التايكوندو في نادينا من قبل؟",
+btnNew:"لا، أريد التسجيل",
+btnOld:"نعم، أعمّر استمارة الأعضاء",
+wrongOld:"تدربت عندنا من قبل؟ انتقل إلى استمارة الأعضاء",
+wrongNew:"لم تتدرب عندنا من قبل؟ انتقل إلى التسجيل الجديد",
 belts:["أبيض","أبيض بشريط أصفر","أصفر","أصفر بشريط أخضر","أخضر","أخضر بشريط أزرق","أزرق","أحمر 1","أحمر 2","أحمر 3","أسود"]
 },
 en: {
@@ -88,7 +98,7 @@ send:"Send registration", sending:"Sending…", ok:"Request received and waiting
 fail:"The registration was not sent. Check your connection and try again.", off:"Registration is not open yet.",
 eRequired:"Fill in all required fields and tick the consent box.", eName:"Write the first name and surname in Latin letters, as on official papers.", eWeight:"Write a weight between 10 and 200 kg.", ePhone:"Write a number with 8 to 15 digits.", eHeight:"Write a height between 50 and 230 cm.", eBirth:"The birth date does not match the chosen year.",
 altBelts:"Five club athletes in dobok with black belts", altCoach:"A coach demonstrates a punching technique", altKorea:"Athletes with the Tunisian flag at Hanmadang 2015", altAlgeria:"Two athletes and their companion with a gold medal in Algeria", altOpen:"Group photo of children with medals at the open day", altSpar:"Two young athletes in a sparring demonstration", altSelfie:"The team around a gold medal", altPunch:"A young athlete throws a punch", altKick:"A young athlete performs a side kick", altHigh:"Jumping high kick",
-type:"Registration type", typeNew:"New: never trained at the club", typeOld:"Already trained here (me or my child)", typeHint:"Use the same name, year of birth, and phone or email as when you registered.", email:"Email (parent's email for a minor)", eEmail:"Write a valid email address.", already:"This person is already registered or waiting for approval. Contact the club if in doubt.", altDrill:"Two black belts practising a kick in the training hall", altFly:"Flying kick in the training hall", altTeam:"Group photo of the athletes in the training hall",
+type:"Registration type", typeNew:"New registration", typeOld:"Member form", typeHint:"Use the same name, year of birth, and phone or email as when you registered.", email:"Email (parent's email for a minor)", eEmail:"Write a valid email address.", already:"This person is already registered or waiting for approval. Contact the club if in doubt.", altDrill:"Two black belts practising a kick in the training hall", altFly:"Flying kick in the training hall", altTeam:"Group photo of the athletes in the training hall",
 nameAr:"First name in Arabic",
 surnameAr:"Surname in Arabic",
 official:"Important: write the first name and surname in Latin letters exactly as on your official government papers (ID card, passport or birth certificate).",
@@ -100,6 +110,11 @@ introNew:"This page is only for newcomers: you or your child have never trained 
 introOld:"We are building the club's database. Please fill in this form for yourself or your child.",
 read:"I have read this",
 go:"Continue",
+joinQ:"Have you or your child trained taekwondo at our club before?",
+btnNew:"No, I want to join",
+btnOld:"Yes, fill in the member form",
+wrongOld:"Trained with us before? Go to the member form",
+wrongNew:"Never trained with us? Go to new registration",
 belts:["White","White with 1 yellow stripe","Yellow","Yellow with 1 green stripe","Green","Green with 1 blue stripe","Blue","Red 1","Red 2","Red 3","Black"]
 }
 };
