@@ -8,7 +8,7 @@
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Cairo:wght@400;600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <dialog id="langPop" aria-labelledby="langTitle">
@@ -26,6 +26,14 @@
   <ol><li data-t="help1"></li><li data-t="help2"></li><li data-t="help3"></li><li data-t="help4"></li><li data-t="helpOld"></li></ol>
   <img id="helpImg" data-alt="altHelp" alt="" loading="lazy">
   <form method="dialog"><button class="btn" data-t="close"></button></form>
+</dialog>
+
+<dialog id="introPop" aria-describedby="introText">
+  <div class="langs"><button type="button" data-lang="fr">FR</button><button type="button" data-lang="ar">ع</button><button type="button" data-lang="en">EN</button></div>
+  <p id="introText" data-t="introOld"></p>
+  <label class="check"><input type="checkbox" id="introRead"><span data-t="read"></span></label>
+  <button type="button" class="btn" id="introGo" data-t="go" disabled></button>
+  <p><a href="register.html" data-t="typeNew"></a></p>
 </dialog>
 
 <header>
@@ -47,7 +55,7 @@
     <p><button type="button" class="btn alt" data-t="help" onclick="helpPop.showModal()"></button></p>
     <form id="form" novalidate>
       <input type="hidden" name="type" value="existing">
-      <p class="hint official" data-t="typeHint"></p>
+      <p class="hint official" data-t="introOld"></p>
       <fieldset>
         <legend data-t="required"></legend>
         <p class="wide hint official" data-t="official"></p>
@@ -79,8 +87,8 @@
 </main>
 
 <footer><img src="images/logo.png" alt="" width="56"><p lang="ar" dir="rtl">الحمائم الرياضية بمنوبة</p><p>C.S.Ma · Manouba</p></footer>
-<script src="config.js?v=6"></script>
-<script src="i18n.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="config.js?v=7"></script>
+<script src="i18n.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

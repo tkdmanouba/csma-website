@@ -82,3 +82,6 @@ form>.hint{margin-bottom:18px}
 #helpPop{text-align:start;max-height:90vh;overflow:auto}
 #helpPop form{all:unset;display:block;position:sticky;bottom:0;text-align:center}
 #helpPop img{border:1px solid var(--line);border-radius:8px}
+#introPop .langs{justify-content:center;margin-bottom:12px}
+#introPop .check{text-align:start;margin:12px 0}
+#introGo:disabled{opacity:.45}

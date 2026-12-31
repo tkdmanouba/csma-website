@@ -30,7 +30,7 @@ function setLang(l) {
   // Arabic visitors give their names in both scripts
   if (form) ["name_ar", "surname_ar"].forEach(n => { field(n).disabled = field(n).parentElement.hidden = lang !== "ar"; });
   const help = $("#helpImg");
-  if (help) help.src = `images/help/${field("type").value}-${lang}.jpg?v=6`;
+  if (help) help.src = `images/help/${field("type").value}-${lang}.jpg?v=7`;
   $$(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   if (form) $("#status").textContent = statusKey ? t[statusKey] : "";
 }
@@ -115,3 +115,14 @@ if (form) form.addEventListener("submit", async e => {
     $("#send").disabled = false;
   }
 });
+
+// Each form page starts with a short notice that must be ticked as read.
+const intro = $("#introPop");
+if (intro) {
+  const open = () => intro.showModal();
+  if (pop.open) pop.addEventListener("close", open, { once: true }); else open();
+  intro.addEventListener("cancel", e => e.preventDefault());        // Escape does not skip it
+  intro.addEventListener("close", () => { if (!$("#introRead").checked) open(); });
+  $("#introRead").addEventListener("change", e => { $("#introGo").disabled = !e.target.checked; });
+  $("#introGo").addEventListener("click", () => intro.close());
+}
