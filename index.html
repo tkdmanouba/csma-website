@@ -50,7 +50,7 @@
 
   <section id="story">
     <h2 data-t="storyTitle"></h2>
-    <article><img src="images/coach.jpg" data-alt="altCoach" alt="" loading="lazy"><div><p class="date">2012</p><h3 data-t="p1h"></h3><p data-t="p1"></p></div></article>
+    <article><img class="action" src="images/kicking-drill.jpg" data-alt="altDrill" alt="" loading="lazy"><div><p class="date">2012</p><h3 data-t="p1h"></h3><p data-t="p1"></p></div></article>
     <article><img src="images/korea-2015.jpg" data-alt="altKorea" alt="" loading="lazy"><div><p class="date">2015</p><h3 data-t="p2h"></h3><p data-t="p2"></p></div></article>
     <article><img src="images/algeria-2025.jpg" data-alt="altAlgeria" alt="" loading="lazy"><div><p class="date">2025</p><h3 data-t="p3h"></h3><p data-t="p3"></p></div></article>
     <article><img src="images/open-day.jpg" data-alt="altOpen" alt="" loading="lazy"><div><p class="date" data-t="p4d"></p><h3 data-t="p4h"></h3><p data-t="p4"></p></div></article>
@@ -59,6 +59,8 @@
   <section id="gallery">
     <h2 data-t="galleryTitle"></h2>
     <div class="grid">
+      <img class="full" src="images/team-hall.jpg" data-alt="altTeam" alt="" loading="lazy">
+      <img src="images/flying-kick.jpg" data-alt="altFly" alt="" loading="lazy">
       <img src="images/sparring.jpg" data-alt="altSpar" alt="" loading="lazy">
       <img src="images/selfie-gold.jpg" data-alt="altSelfie" alt="" loading="lazy">
       <img src="images/white-yellow-girl.jpg" data-alt="altPunch" alt="" loading="lazy">
@@ -73,6 +75,12 @@
     <p data-t="joinLead"></p>
     <form id="form">
       <fieldset>
+        <legend data-t="type"></legend>
+        <label class="check"><input type="radio" name="type" value="new" checked><span data-t="typeNew"></span></label>
+        <label class="check"><input type="radio" name="type" value="existing"><span data-t="typeOld"></span></label>
+        <p class="wide hint" data-t="typeHint"></p>
+      </fieldset>
+      <fieldset>
         <legend data-t="required"></legend>
         <label><span data-t="name"></span><input name="name" required maxlength="40" autocomplete="given-name"></label>
         <label><span data-t="surname"></span><input name="surname" required maxlength="40" autocomplete="family-name"></label>
@@ -80,6 +88,7 @@
         <label><span data-t="year"></span><select name="year" required><option value="" data-t="choose"></option></select></label>
         <label><span data-t="weight"></span><input name="weight" required inputmode="decimal" dir="ltr" maxlength="5"></label>
         <label><span data-t="phone"></span><input name="phone" type="tel" required dir="ltr" maxlength="20" autocomplete="tel"></label>
+        <label class="wide"><span data-t="email"></span><input name="email" type="email" required dir="ltr" maxlength="100" autocomplete="email"></label>
         <label class="wide"><span data-t="belt"></span><select name="belt" required><option value="" data-t="choose"></option></select>
           <span id="beltPic" aria-hidden="true"></span></label>
       </fieldset>

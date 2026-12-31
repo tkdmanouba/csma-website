@@ -1,37 +1,63 @@
 # C.S.Ma Taekwondo website
 
-Website (GitHub Pages) + registration form -> Google Sheet -> CSV -> scoreboard.
+Website (GitHub Pages) + registration form -> Google Sheet -> administrator approval -> CSV -> scoreboard.
 
-## 1. Google Sheet
-1. Create a new Google Sheet. Open **Extensions > Apps Script**.
-2. Replace the content with `apps-script/Code.gs` and save.
-3. Choose the function `setup`, press **Run**, and accept the permissions. A `participants` tab appears.
-4. **Deploy > New deployment > Web app**. Execute as **Me**, Who has access **Anyone**. Deploy.
-5. Copy the URL ending in `/exec` and paste it in `config.js`:
-   `const SCRIPT_URL = "https://script.google.com/macros/s/..../exec";`
+## How registration works
+1. The visitor chooses **new** or **already registered**, fills the form, including an email.
+2. The request is stored as `pending` in the `requests` tab and the administrator gets an email.
+3. The administrator selects rows in `requests` and uses the **C.S.Ma** menu to approve or reject.
+4. On approval the person is added to (or updated in) `participants`, and receives a confirmation email
+   in the language they used. Rejection sends nothing.
 
-"Anyone" lets visitors send the form. They cannot read the sheet. Do not share the sheet publicly.
-If you change `Code.gs` later: Deploy > Manage deployments > edit > New version.
+Duplicates: same first name, surname and birth year (and birth date, if both have one). Accents, spaces and
+hyphens are ignored. A name written once in Arabic and once in Latin letters is **not** detected.
+Check the `check` column before approving. The email address is not verified before approval.
 
-## 2. GitHub
-1. Create a repository (for example `csma`).
-2. Upload everything inside this folder (Add file > Upload files).
-3. **Settings > Pages > Deploy from a branch > main / (root)**.
-4. The site appears at `https://YOUR-NAME.github.io/csma/`.
+## Test on your computer
+```bash
+cd csma-website
+python3 -m http.server 8000      # Windows: py -m http.server 8000
+```
+Open http://localhost:8000. With `SCRIPT_URL` empty, sending shows "not open yet".
+For a full test, use a copy of the sheet with its own deployment.
 
-Send one test registration, check the row in the sheet, then delete it.
+## Install or upgrade Google Sheets and Apps Script
+Upgrading? Download a copy of your sheet first, and do steps 2 to 5 **before** pushing the new website.
+1. New install only: create a Google Sheet.
+2. **Extensions > Apps Script**, replace the code with `apps-script/Code.gs`, save.
+3. **Project Settings > Script properties > Add**: `ADMIN_EMAIL` = the administrator's address.
+4. In the editor, choose `setup`, press **Run**, accept the permissions. Reload the sheet: the **C.S.Ma** menu appears.
+5. New install: **Deploy > New deployment > Web app**, Execute as **Me**, access **Anyone**.
+   Upgrade: **Deploy > Manage deployments > edit > New version** (the URL stays the same).
+6. Put the `/exec` URL in `config.js` (see `config.example.js`).
 
-## 3. From the sheet to the scoreboard
-1. In the sheet, fill the `group` column by hand (and `licence` if you use it).
-2. Open the `participants` tab: **File > Download > Comma-separated values (.csv)**.
-3. Scoreboard: **People > Import CSV**. People already known are not added twice.
+Keep the sheet private. Anyone who can edit it can approve registrations.
+The menu works in a computer browser, not in the Sheets phone app. Emails are sent from the Google account
+that deployed (web app) or approved, and Google limits how many can be sent per day.
 
-`height` is also copied into `notes`, because the scoreboard has no height field.
-A phone typed as `+216...` is stored as `00216...`.
+## CSV for the scoreboard
+Fill `group` (and `licence`) by hand, open `participants`, **File > Download > .csv**,
+then in the scoreboard **People > Import CSV**. Only approved people are in this tab. `email` is the last column.
+Rows that existed before this upgrade stay there as approved.
+
+## Update the GitHub repository
+```bash
+git clone https://github.com/YOUR-NAME/YOUR-REPO.git
+cd YOUR-REPO
+# copy the contents of the new csma-website folder here.
+# IMPORTANT: if your online config.js already has a URL, keep yours.
+git status
+git diff config.js
+git add index.html style.css app.js i18n.js config.example.js apps-script README.md CHANGES.md images
+git commit -m "Add approval workflow, participant email and new photos"
+git push
+```
+GitHub Pages: **Settings > Pages > Deploy from a branch > main / (root)**. Then send one test registration,
+approve it, check the email, and delete the test rows.
 
 ## Editing the site
-- Texts (French, Arabic, English): `i18n.js`
-- Photos: `images/` (keep the same file names, or change them in `index.html`)
+- Texts (French, Arabic, English): `i18n.js` (emails: `sendConfirmation` in `Code.gs`)
+- Photos: `images/`
 
 ## Before going online
 The photos show children. Publish only those whose parents agreed, and remove the others.

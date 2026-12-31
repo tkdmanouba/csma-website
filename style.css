@@ -70,3 +70,7 @@ dialog h2{font-size:1.5rem}
   section{padding-top:36px;padding-bottom:36px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+article img.action{max-height:620px;object-position:50% 65%}
+.grid img.full{column-span:all}
+.hint{margin:0;font-size:.95rem}
+fieldset .check{margin:0}

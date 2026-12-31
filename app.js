@@ -60,6 +60,7 @@ function read() {
   for (const k in d) d[k] = d[k].trim();
   d.weight = digits(d.weight).replace(/[,٫]/, ".");
   d.height = digits(d.height);
+  d.email = d.email.toLowerCase();
   d.phone = digits(d.phone).replace(/[\s().-]/g, "");
   return d;
 }
@@ -68,6 +69,7 @@ function problem(d) {
   if (!/\p{L}/u.test(d.name) || !/\p{L}/u.test(d.surname)) return ["eName", "name"];
   if (!/^\d{2,3}(\.\d)?$/.test(d.weight) || d.weight < 10 || d.weight > 200) return ["eWeight", "weight"];
   if (!/^\+?\d{8,15}$/.test(d.phone)) return ["ePhone", "phone"];
+  if (!/^[a-z0-9][^\s@]*@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return ["eEmail", "email"];
   if (d.height && (!/^\d{2,3}$/.test(d.height) || d.height < 50 || d.height > 230)) return ["eHeight", "height"];
   if (d.birth && !d.birth.startsWith(d.year)) return ["eBirth", "birth"];
   return null;
@@ -91,7 +93,7 @@ form.addEventListener("submit", async e => {
     if (!answer.ok) throw new Error(answer.error);
     form.reset(); field("belt").dispatchEvent(new Event("change"));
     id = newId();
-    status("ok", "good");
+    status(answer.duplicate ? "already" : "ok", "good");
   } catch (err) {
     console.error(err);
     status("fail", "bad");
