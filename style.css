@@ -74,3 +74,5 @@ article img.action{max-height:620px;object-position:50% 65%}
 .grid img.full{column-span:all}
 .hint{margin:0;font-size:.95rem}
 fieldset .check{margin:0}
+[hidden]{display:none!important}
+.official{font-weight:600;color:var(--deep);background:var(--pale);padding:10px 12px;border-radius:8px}

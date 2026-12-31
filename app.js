@@ -25,6 +25,8 @@ function setLang(l) {
   $$("[data-t]").forEach(n => n.textContent = t[n.dataset.t] ?? TEXT.fr[n.dataset.t] ?? n.textContent);
   $$("[data-alt]").forEach(n => n.alt = t[n.dataset.alt] ?? TEXT.fr[n.dataset.alt] ?? "C.S.Ma");
   t.belts.forEach((label, i) => field("belt").options[i + 1].textContent = label);
+  // Arabic visitors give their names in both scripts
+  ["name_ar", "surname_ar"].forEach(n => { field(n).disabled = field(n).parentElement.hidden = lang !== "ar"; });
   $$(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   $("#status").textContent = statusKey ? t[statusKey] : "";
 }
@@ -65,11 +67,16 @@ function read() {
   return d;
 }
 
+const LATIN = /^(?=.*[a-zà-öø-ÿœ])[a-zà-öø-ÿœ '’-]+$/i;
+const ARABIC = /^(?=.*[\u0621-\u064a])[\u0621-\u065f\u0670-\u06d3 '-]+$/;
+
 function problem(d) {
   // our own check, so the message follows the site's language and not the browser's
-  const empty = ["name", "surname", "gender", "year", "weight", "phone", "email", "belt", "consent"].find(k => !d[k]);
+  const empty = ["name", "surname", "gender", "year", "weight", "phone", "email", "belt", "consent", "name_ar", "surname_ar"]
+    .find(k => !d[k] && !field(k).disabled);
   if (empty) return ["eRequired", empty];
-  if (!/\p{L}/u.test(d.name) || !/\p{L}/u.test(d.surname)) return ["eName", "name"];
+  for (const k of ["name", "surname"]) if (!LATIN.test(d[k])) return ["eName", k];
+  for (const k of ["name_ar", "surname_ar"]) if (k in d && !ARABIC.test(d[k])) return ["eNameAr", k];
   if (!/^\d{2,3}(\.\d)?$/.test(d.weight) || d.weight < 10 || d.weight > 200) return ["eWeight", "weight"];
   if (!/^\+?\d{8,15}$/.test(d.phone)) return ["ePhone", "phone"];
   if (!/^[a-z0-9][a-z0-9._%+-]*@[a-z0-9.-]+\.[a-z]{2,}$/.test(d.email)) return ["eEmail", "email"];

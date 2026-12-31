@@ -8,7 +8,7 @@
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Cairo:wght@400;600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <dialog id="langPop" aria-labelledby="langTitle">
@@ -82,8 +82,11 @@
       </fieldset>
       <fieldset>
         <legend data-t="required"></legend>
-        <label><span data-t="name"></span><input name="name" required maxlength="40" autocomplete="given-name"></label>
-        <label><span data-t="surname"></span><input name="surname" required maxlength="40" autocomplete="family-name"></label>
+        <p class="wide hint official" data-t="official"></p>
+        <label hidden><span data-t="nameAr"></span><input name="name_ar" required disabled maxlength="40" dir="rtl" lang="ar"></label>
+        <label hidden><span data-t="surnameAr"></span><input name="surname_ar" required disabled maxlength="40" dir="rtl" lang="ar"></label>
+        <label><span data-t="name"></span><input name="name" dir="ltr" required maxlength="40" autocomplete="given-name"></label>
+        <label><span data-t="surname"></span><input name="surname" dir="ltr" required maxlength="40" autocomplete="family-name"></label>
         <label><span data-t="gender"></span><select name="gender" required><option value="" data-t="choose"></option><option value="M" data-t="male"></option><option value="F" data-t="female"></option></select></label>
         <label><span data-t="year"></span><select name="year" required><option value="" data-t="choose"></option></select></label>
         <label><span data-t="weight"></span><input name="weight" required inputmode="decimal" dir="ltr" maxlength="5"></label>
@@ -108,8 +111,8 @@
 </main>
 
 <footer><img src="images/logo.png" alt="" width="56"><p lang="ar" dir="rtl">الحمائم الرياضية بمنوبة</p><p>C.S.Ma · Manouba</p></footer>
-<script src="config.js?v=3"></script>
-<script src="i18n.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="config.js?v=4"></script>
+<script src="i18n.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

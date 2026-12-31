@@ -3,7 +3,7 @@
  *  Script property needed: ADMIN_EMAIL (one address, or several separated by commas). */
 const SHEET_NAME = "participants";
 // These titles are the ones the scoreboard's CSV import reads. "height" and "registered" are for you only.
-const HEADERS = ["name","surname","gender","birth","group","club","country","belt","weight","licence","phone","notes","height","registered","email"];
+const HEADERS = ["name","surname","gender","birth","group","club","country","belt","weight","licence","phone","notes","height","registered","email","name_ar","surname_ar"];
 const REQUESTS = "requests";
 const META = ["id","received","status","type","check","lang","decided","mail"];
 const COLS = META.concat(HEADERS);
@@ -115,7 +115,7 @@ function apply(r, decision) {
 }
 
 function sendConfirmation(r) {
-  const who = r.name + " " + r.surname;
+  const who = r.lang === "ar" && r.name_ar ? r.name_ar + " " + r.surname_ar : r.name + " " + r.surname;
   const m = {
     fr: ["C.S.Ma : inscription confirmée", "Bonjour,\n\nL'inscription de " + who + " a été approuvée.\n\nC.S.Ma Taekwondo, Manouba"],
     ar: ["C.S.Ma: تأكيد التسجيل", "مرحبًا،\n\nتمت الموافقة على تسجيل " + who + ".\n\nالحمائم الرياضية بمنوبة"],
@@ -130,7 +130,8 @@ function same(a, b) {
   const norm = s => String(s).normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f\u0640]/g, "")
     .replace(/[\u0622\u0623\u0625\u0671]/g, "\u0627").toLowerCase().replace(/[\s'’-]+/g, "");
   const x = String(a.birth), y = String(b.birth);
-  return norm(a.name) === norm(b.name) && norm(a.surname) === norm(b.surname) &&
+  const names = (n, s) => a[n] && b[n] && norm(a[n]) === norm(b[n]) && norm(a[s]) === norm(b[s]);
+  return (names("name", "surname") || names("name_ar", "surname_ar")) &&
     x.slice(-4) === y.slice(-4) && (x.length < 10 || y.length < 10 || x === y);
 }
 
@@ -153,7 +154,12 @@ function buildRow(d) {
   const phone = String(d.phone || "").replace(/^\+/, "00");
   const height = String(d.height || ""), birth = String(d.birth || "");
   const email = String(d.email || "").trim().toLowerCase();
-  need(name && surname, "name");
+  const nameAr = clean(d.name_ar, 40), surnameAr = clean(d.surname_ar, 40);
+  const latin = /^(?=.*[a-zà-öø-ÿœ])[a-zà-öø-ÿœ '’-]+$/i;
+  const arabic = /^(?=.*[\u0621-\u064a])[\u0621-\u065f\u0670-\u06d3 '-]+$/;
+  need(latin.test(name) && latin.test(surname), "name");
+  need(d.lang !== "ar" || (nameAr && surnameAr), "Arabic name");
+  need((!nameAr || arabic.test(nameAr)) && (!surnameAr || arabic.test(surnameAr)), "Arabic name");
   need(email.length <= 100 && /^[a-z0-9][a-z0-9._%+-]*@[a-z0-9.-]+\.[a-z]{2,}$/.test(email), "email");
   need(d.gender === "M" || d.gender === "F", "gender");
   need(Number.isInteger(year) && year >= 1940 && year <= new Date().getFullYear(), "year");
@@ -169,7 +175,7 @@ function buildRow(d) {
     clean(d.club, 40) || "C.S.Ma", clean(d.country, 40), d.belt, String(weight), "", phone,
     height ? "Height " + height + " cm" : "",             // the scoreboard has no height field, notes keeps it
     height,
-    now(), email];
+    now(), email, nameAr, surnameAr];
 }
 
 function getSheet(name, headers) {
